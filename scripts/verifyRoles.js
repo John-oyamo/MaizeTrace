@@ -1,0 +1,58 @@
+const hre = require("hardhat");
+
+async function main() {
+    const contractAddress =
+        "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+
+    const MaizeTrace = await hre.ethers.getContractAt(
+        "MaizeTrace",
+        contractAddress
+    );
+
+    const participants = [
+        {
+            address: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            name: "Farmer"
+        },
+        {
+            address: "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            name: "Transporter"
+        },
+        {
+            address: "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            name: "Warehouse"
+        },
+        {
+            address: "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            name: "Processor"
+        },
+        {
+            address: "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+            name: "Retailer"
+        }
+        ,
+        {
+            address: "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+            name: "Inspector"
+        }
+    ];
+
+    console.log("MAIZETRACE ROLE VERIFICATION");
+    console.log("----------------------------");
+
+    for (const participant of participants) {
+        const role = await MaizeTrace.userRoles(
+            participant.address
+        );
+
+        console.log(
+            participant.name + ":",
+            role.toString()
+        );
+    }
+}
+
+main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+});
